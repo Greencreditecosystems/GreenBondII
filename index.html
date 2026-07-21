@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPR Verde Green Bond – Restructured Proposal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0a1628;color:#f1f5f9;line-height:1.6;overflow-x:hidden}
+
+.sidebar{position:fixed;left:0;top:0;width:260px;height:100vh;background:linear-gradient(180deg,#111d35,#0a1628);border-right:1px solid rgba(212,175,55,0.15);padding:20px 0;overflow-y:auto;z-index:100}
+.sidebar-header{padding:0 20px 16px;border-bottom:1px solid rgba(212,175,55,0.15);margin-bottom:12px}
+.sidebar-logo{font-size:11px;letter-spacing:3px;color:#d4af37;font-weight:700}
+.sidebar-title{font-size:12px;color:#94a3b8;margin-top:2px}
+.sidebar-nav{list-style:none;padding:0 10px}
+.sidebar-nav li{margin-bottom:2px}
+.sidebar-nav a{display:flex;align-items:center;padding:9px 10px;color:#94a3b8;text-decoration:none;font-size:12px;border-radius:6px;transition:all .2s;border-left:2px solid transparent}
+.sidebar-nav a:hover{background:rgba(37,99,235,0.1);color:#f1f5f9}
+.sidebar-nav a.active{background:rgba(212,175,55,0.12);color:#d4af37;border-left-color:#d4af37}
+.sidebar-nav .num{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:#1a2744;border-radius:4px;font-size:10px;font-weight:700;margin-right:8px;color:#cbd5e1}
+.sidebar-nav a.active .num{background:#d4af37;color:#0a1628}
+
+.topbar{position:fixed;top:0;left:260px;right:0;height:56px;background:rgba(10,22,40,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,0.15);display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:90}
+.conf-badge{font-size:10px;letter-spacing:2px;color:#d4af37;padding:4px 10px;border:1px solid #d4af37;border-radius:3px;font-weight:700}
+.topbar-title{font-size:13px;color:#cbd5e1;margin-left:16px}
+.lang-toggle{display:flex;align-items:center;gap:6px;background:#1a2744;border:1px solid rgba(212,175,55,0.3);border-radius:6px;padding:5px 10px}
+.lang-btn{background:none;border:none;color:#94a3b8;font-size:12px;font-weight:700;cursor:pointer;padding:4px 8px;border-radius:4px;letter-spacing:1px}
+.lang-btn.active{background:#d4af37;color:#0a1628}
+.lang-div{width:1px;height:16px;background:#475569}
+
+.main{margin-left:260px;padding-top:56px}
+.slide{min-height:calc(100vh - 56px);padding:50px 48px;border-bottom:1px solid rgba(212,175,55,0.08)}
+.slide-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid rgba(212,175,55,0.15)}
+.slide-number{font-size:11px;letter-spacing:3px;color:#d4af37;font-weight:700;margin-bottom:6px}
+.slide-title{font-size:28px;font-weight:700;color:#f1f5f9;letter-spacing:-0.5px;line-height:1.2}
+.slide-subtitle{font-size:13px;color:#94a3b8;margin-top:6px}
+.slide-page{font-size:11px;color:#64748b;letter-spacing:2px}
+
+.cover{background:radial-gradient(ellipse at top right,rgba(37,99,235,0.15),transparent 60%),radial-gradient(ellipse at bottom left,rgba(212,175,55,0.08),transparent 60%),#0a1628;display:flex;flex-direction:column;justify-content:center;padding:80px 48px}
+.cover-brand{font-size:12px;letter-spacing:6px;color:#d4af37;font-weight:700;margin-bottom:10px}
+.cover-sub-brand{font-size:14px;color:#94a3b8;margin-bottom:40px;font-style:italic}
+.cover-title{font-size:44px;font-weight:700;color:#f1f5f9;letter-spacing:-1px;line-height:1.1;margin-bottom:14px;max-width:900px}
+.cover-title span{color:#d4af37}
+.cover-subtitle{font-size:17px;color:#cbd5e1;margin-bottom:40px;max-width:800px;line-height:1.5}
+.cover-meta{display:flex;gap:32px;padding-top:20px;border-top:1px solid rgba(212,175,55,0.2)}
+.cover-meta-item{font-size:12px;color:#94a3b8}
+.cover-meta-item strong{display:block;color:#e2e8f0;font-size:13px;margin-bottom:3px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.kpi-card{background:linear-gradient(135deg,#1a2744,#111d35);border:1px solid rgba(212,175,55,0.15);border-radius:10px;padding:20px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#d4af37,#10b981)}
+.kpi-label{font-size:10px;letter-spacing:2px;color:#94a3b8;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+.kpi-value{font-size:28px;font-weight:700;color:#f1f5f9;line-height:1;margin-bottom:6px}
+.kpi-value .cur{color:#d4af37;font-size:18px;font-weight:600}
+.kpi-desc{font-size:11px;color:#94a3b8}
+
+.rationale{background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(37,99,235,0.05));border:1px solid rgba(16,185,129,0.2);border-left:3px solid #10b981;border-radius:8px;padding:20px 24px;margin-top:16px}
+.rationale-title{font-size:11px;letter-spacing:2px;color:#10b981;font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.rationale ul{list-style:none}
+.rationale li{padding:5px 0 5px 18px;position:relative;color:#e2e8f0;font-size:13px}
+.rationale li::before{content:'▸';position:absolute;left:0;color:#d4af37}
+
+.table-wrap{background:#111d35;border:1px solid rgba(212,175,55,0.15);border-radius:10px;overflow:hidden;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:linear-gradient(180deg,#1a2744,#111d35)}
+thead th{padding:12px 14px;text-align:left;font-size:10px;letter-spacing:1.5px;color:#d4af37;font-weight:700;text-transform:uppercase;border-bottom:1px solid rgba(212,175,55,0.2)}
+thead th.num{text-align:right}
+tbody td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);color:#e2e8f0}
+tbody td.num{text-align:right;font-family:'Courier New',monospace;font-size:12px}
+tbody tr:hover{background:rgba(37,99,235,0.05)}
+tbody tr.total{background:rgba(212,175,55,0.08);font-weight:700}
+tbody tr.total td{color:#d4af37;border-top:1px solid rgba(212,175,55,0.3)}
+
+.pbadge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:1px}
+.pbadge.p1{background:rgba(16,185,129,0.2);color:#10b981;border:1px solid #10b981}
+.pbadge.p2{background:rgba(245,158,11,0.15);color:#f59e0b;border:1px solid #f59e0b}
+
+.struct-diag{background:#111d35;border:1px solid rgba(212,175,55,0.15);border-radius:10px;padding:28px;margin:16px 0}
+.struct-layer{background:linear-gradient(135deg,#1a2744,#243352);border:1px solid rgba(212,175,55,0.3);border-radius:8px;padding:18px;margin-bottom:14px;text-align:center}
+.struct-layer.collat{border-color:#10b981;background:linear-gradient(135deg,rgba(16,185,129,0.1),#1a2744)}
+.struct-layer.guar{border-color:#3b82f6;background:linear-gradient(135deg,rgba(59,130,246,0.1),#1a2744)}
+.struct-layer-title{font-size:10px;letter-spacing:2px;color:#d4af37;font-weight:700;margin-bottom:6px;text-transform:uppercase}
+.struct-layer-value{font-size:18px;font-weight:700;color:#f1f5f9;margin-bottom:3px}
+.struct-layer-sub{font-size:11px;color:#94a3b8}
+.struct-arrow{text-align:center;color:#d4af37;font-size:18px;margin:6px 0}
+.struct-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.struct-tranche{background:linear-gradient(135deg,#1a2744,#243352);border-radius:8px;padding:18px;border:1px solid rgba(212,175,55,0.2)}
+.struct-tranche.senior{border-color:#3b82f6}
+.struct-tranche.equity{border-color:#10b981}
+.struct-tranche-label{font-size:10px;letter-spacing:2px;color:#d4af37;font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.struct-tranche-amount{font-size:22px;font-weight:700;color:#f1f5f9;margin-bottom:6px}
+.struct-tranche-detail{font-size:11px;color:#94a3b8;line-height:1.8}
+.struct-tranche-detail strong{color:#e2e8f0}
+
+.chart-box{background:#111d35;border:1px solid rgba(212,175,55,0.15);border-radius:10px;padding:20px;margin:16px 0}
+.chart-title{font-size:12px;letter-spacing:2px;color:#d4af37;font-weight:700;margin-bottom:14px;text-transform:uppercase}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+
+.status-ok{color:#10b981;font-weight:700}
+.status-warn{color:#f59e0b;font-weight:700}
+.status-bad{color:#ef4444;font-weight:700}
+
+.conclusion{background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(16,185,129,0.05));border:1px solid rgba(212,175,55,0.3);border-radius:10px;padding:24px;margin-top:28px}
+.conclusion-title{font-size:12px;letter-spacing:3px;color:#d4af37;font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.conclusion p{color:#e2e8f0;font-size:14px;line-height:1.7}
+
+.steps-list{counter-reset:step}
+.step-item{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.step-num{counter-increment:step;width:44px;height:44px;background:linear-gradient(135deg,#d4af37,#b8941f);color:#0a1628;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.step-content h4{color:#f1f5f9;font-size:14px;margin-bottom:4px}
+.step-content p{color:#94a3b8;font-size:12px}
+
+.contact-card{background:linear-gradient(135deg,#1a2744,#111d35);border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:36px;max-width:560px}
+.contact-name{font-size:22px;font-weight:700;color:#f1f5f9;margin-bottom:3px}
+.contact-role{font-size:13px;color:#d4af37;margin-bottom:18px}
+.contact-info{list-style:none;margin-bottom:20px}
+.contact-info li{padding:5px 0;color:#cbd5e1;font-size:13px}
+.contact-info a{color:#3b82f6;text-decoration:none}
+
+.disclaimer{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748b;line-height:1.7;max-width:760px}
+
+.section-heading{font-size:13px;letter-spacing:3px;color:#d4af37;font-weight:700;margin-bottom:14px;text-transform:uppercase}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:16px 0}
+
+.menu-toggle{display:none;background:#1a2744;border:1px solid rgba(212,175,55,0.3);color:#d4af37;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:18px}
+
+@media(max-width:1024px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .topbar{left:0}
+  .main{margin-left:0}
+  .menu-toggle{display:block}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .charts-grid,.two-col,.struct-split{grid-template-columns:1fr}
+  .cover-title{font-size:32px}
+  .slide{padding:36px 20px}
+}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:#0a1628}
+::-webkit-scrollbar-thumb{background:#243352;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#d4af37}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">MIDORI NO SEKAI</div>
+    <div class="sidebar-title">Climate Change Ventures</div>
+  </div>
+  <ul class="sidebar-nav" id="sidebarNav">
+    <li><a href="#cover" class="active"><span class="num">00</span><span data-en="Cover" data-pt="Capa">Cover</span></a></li>
+    <li><a href="#s1"><span class="num">01</span><span data-en="Transaction Overview" data-pt="Visão Geral">Transaction Overview</span></a></li>
+    <li><a href="#s2"><span class="num">02</span><span data-en="Capital Stack" data-pt="Estrutura de Capital">Capital Stack</span></a></li>
+    <li><a href="#s3"><span class="num">03</span><span data-en="Tranche A – Bond" data-pt="Tranche A – Bond">Tranche A – Bond</span></a></li>
+    <li><a href="#s4"><span class="num">04</span><span data-en="Tranche B – Equity" data-pt="Tranche B – Equity">Tranche B – Equity</span></a></li>
+    <li><a href="#s5"><span class="num">05</span><span data-en="Collateral Mechanics" data-pt="Mecânica do Colateral">Collateral Mechanics</span></a></li>
+    <li><a href="#s6"><span class="num">06</span><span data-en="Use of Proceeds" data-pt="Uso dos Recursos">Use of Proceeds</span></a></li>
+    <li><a href="#s7"><span class="num">07</span><span data-en="Debt Service Schedule" data-pt="Cronograma de Pagamentos">Debt Service Schedule</span></a></li>
+    <li><a href="#s8"><span class="num">08</span><span data-en="DSRA Mechanics" data-pt="Mecânica do DSRA">DSRA Mechanics</span></a></li>
+    <li><a href="#s9"><span class="num">09</span><span data-en="DSCR Analysis" data-pt="Análise de DSCR">DSCR Analysis</span></a></li>
+    <li><a href="#s10"><span class="num">10</span><span data-en="Key Risks" data-pt="Principais Riscos">Key Risks</span></a></li>
+    <li><a href="#s11"><span class="num">11</span><span data-en="Next Steps" data-pt="Próximos Passos">Next Steps</span></a></li>
+    <li><a href="#s12"><span class="num">12</span><span data-en="Comparative" data-pt="Comparativo">Comparative</span></a></li>
+    <li><a href="#s13"><span class="num">13</span><span data-en="Contact" data-pt="Contato">Contact</span></a></li>
+  </ul>
+</aside>
+
+<header class="topbar">
+  <div style="display:flex;align-items:center">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <span class="conf-badge">PRIVATE & CONFIDENTIAL</span>
+    <span class="topbar-title" data-en="CPR Verde Green Bond – Restructured Proposal" data-pt="Green Bond CPR Verde – Proposta Reestruturada">CPR Verde Green Bond – Restructured Proposal</span>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+    <div class="lang-div"></div>
+    <button class="lang-btn" id="btnPT" onclick="setLang('pt')">PT</button>
+  </div>
+</header>
+
+<main class="main">
+
+<section class="slide cover" id="cover">
+  <div class="cover-brand">MIDORI NO SEKAI</div>
+  <div class="cover-sub-brand">Climate Change Ventures</div>
+  <h1 class="cover-title" data-en="CPR Verde – Clean Transition Fund <span>Restructured Proposal</span>" data-pt="CPR Verde – Clean Transition Fund <span>Proposta Reestruturada</span>">CPR Verde – Clean Transition Fund <span>Restructured Proposal</span></h1>
+  <p class="cover-subtitle" data-en="€65,000,000 Senior Secured Green Bond | Bank Guarantee | CPR Verde Collateral | CTF I – SFDR Article 8 RAIF, Luxembourg" data-pt="€65.000.000 Green Bond Sênior Garantido | Garantia Bancária | Colateral CPR Verde | CTF I – SFDR Article 8 RAIF, Luxemburgo">€65,000,000 Senior Secured Green Bond | Bank Guarantee | CPR Verde Collateral | CTF I – SFDR Article 8 RAIF, Luxembourg</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong data-en="Prepared by" data-pt="Preparado por">Prepared by</strong>Horacio Carvalho, CEO</div>
+    <div class="cover-meta-item"><strong data-en="Organization" data-pt="Organização">Organization</strong>Climate Change Ventures</div>
+    <div class="cover-meta-item"><strong data-en="Status" data-pt="Status">Status</strong><span data-en="Draft for Discussion" data-pt="Rascunho para Discussão">Draft for Discussion</span></div>
+  </div>
+</section>
+
+<section class="slide" id="s1">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 01" data-pt="SEÇÃO 01">SECTION 01</div>
+      <h2 class="slide-title" data-en="Transaction Overview" data-pt="Visão Geral da Transação">Transaction Overview</h2>
+      <p class="slide-subtitle" data-en="Restructured structure with sustainable debt service profile" data-pt="Estrutura reestruturada com perfil de serviço de dívida sustentável">Restructured structure with sustainable debt service profile</p>
+    </div>
+    <div class="slide-page">01 / 13</div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label" data-en="Senior Bond" data-pt="Bond Sênior">Senior Bond</div><div class="kpi-value"><span class="cur">€</span>65M</div><div class="kpi-desc" data-en="Senior secured green bond principal" data-pt="Principal do green bond sênior garantido">Senior secured green bond principal</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Fixed Coupon" data-pt="Cupom Fixo">Fixed Coupon</div><div class="kpi-value">4.50<span class="cur">%</span></div><div class="kpi-desc" data-en="Annual fixed coupon rate" data-pt="Taxa de cupom fixo anual">Annual fixed coupon rate</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Tenor" data-pt="Prazo">Tenor</div><div class="kpi-value">12<span class="cur"> yrs</span></div><div class="kpi-desc" data-en="Bond maturity with 3-year grace" data-pt="Vencimento com 3 anos de carência">Bond maturity with 3-year grace</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Loan-to-Value" data-pt="Loan-to-Value">Loan-to-Value</div><div class="kpi-value">43<span class="cur">%</span></div><div class="kpi-desc" data-en="CPR Verde collateral coverage" data-pt="Cobertura do colateral CPR Verde">CPR Verde collateral coverage</div></div>
+  </div>
+  <div class="rationale">
+    <div class="rationale-title" data-en="Rationale" data-pt="Fundamentação">Rationale</div>
+    <ul>
+      <li data-en="BGL monetises CPR Verde credits as collateral without outright sale" data-pt="BGL monetiza créditos CPR Verde como colateral sem venda direta">BGL monetises CPR Verde credits as collateral without outright sale</li>
+      <li data-en="CTF I deploys growth capital without over-leveraging the portfolio" data-pt="CTF I deploya capital de crescimento sem alavancar excessivamente o portfólio">CTF I deploys growth capital without over-leveraging the portfolio</li>
+      <li data-en="Investors access a 4.50% coupon backed by bank guarantee and nature-based collateral" data-pt="Investidores acessam cupom de 4,50% garantido por garantia bancária e colateral baseado em natureza">Investors access a 4.50% coupon backed by bank guarantee and nature-based collateral</li>
+      <li data-en="Sustainable debt service profile: DSCR > 1.15x from Year 5 onwards" data-pt="Perfil sustentável de serviço de dívida: DSCR > 1,15x a partir do Ano 5">Sustainable debt service profile: DSCR > 1.15x from Year 5 onwards</li>
+      <li data-en="Investment grade structure: attractive to institutional ESG investors" data-pt="Estrutura investment grade: atrativa para investidores ESG institucionais">Investment grade structure: attractive to institutional ESG investors</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 02" data-pt="SEÇÃO 02">SECTION 02</div>
+      <h2 class="slide-title" data-en="Capital Stack & Structure" data-pt="Estrutura de Capital">Capital Stack & Structure</h2>
+      <p class="slide-subtitle" data-en="Layered structure with bank guarantee and CPR Verde collateral" data-pt="Estrutura em camadas com garantia bancária e colateral CPR Verde">Layered structure with bank guarantee and CPR Verde collateral</p>
+    </div>
+    <div class="slide-page">02 / 13</div>
+  </div>
+  <div class="struct-diag">
+    <div class="struct-layer collat">
+      <div class="struct-layer-title" data-en="CPR Verde Collateral" data-pt="Colateral CPR Verde">CPR Verde Collateral</div>
+      <div class="struct-layer-value">7,500,000 units @ €20</div>
+      <div class="struct-layer-sub" data-en="Reference value: €150,000,000 | LTV vs. Bond: 43%" data-pt="Valor de referência: €150.000.000 | LTV vs. Bond: 43%">Reference value: €150,000,000 | LTV vs. Bond: 43%</div>
+    </div>
+    <div class="struct-arrow">▼</div>
+    <div class="struct-layer guar">
+      <div class="struct-layer-title" data-en="Bank Guarantee / Insurance" data-pt="Garantia Bancária / Seguro">Bank Guarantee / Insurance</div>
+      <div class="struct-layer-value" data-en="Investment Grade Wrap" data-pt="Wrap Investment Grade">Investment Grade Wrap</div>
+      <div class="struct-layer-sub" data-en="Senior claim protection for bondholders" data-pt="Proteção de crédito sênior para bondholders">Senior claim protection for bondholders</div>
+    </div>
+    <div class="struct-arrow">▼</div>
+    <div class="struct-split">
+      <div class="struct-tranche senior">
+        <div class="struct-tranche-label" data-en="Tranche A – Senior Bond" data-pt="Tranche A – Bond Sênior">Tranche A – Senior Bond</div>
+        <div class="struct-tranche-amount">€65,000,000</div>
+        <div class="struct-tranche-detail"><strong data-en="Coupon:" data-pt="Cupom:">Coupon:</strong> 4.50% fixed<br><strong data-en="Tenor:" data-pt="Prazo:">Tenor:</strong> 12 years<br><strong data-en="Security:" data-pt="Garantia:">Security:</strong> Bank guarantee + CPR Verde<br><strong data-en="Rating:" data-pt="Rating:">Rating:</strong> Investment Grade (A-/A)</div>
+      </div>
+      <div class="struct-tranche equity">
+        <div class="struct-tranche-label" data-en="Tranche B – Equity / Mezzanine" data-pt="Tranche B – Equity / Mezzanine">Tranche B – Equity / Mezzanine</div>
+        <div class="struct-tranche-amount">€73,000,000</div>
+        <div class="struct-tranche-detail"><strong data-en="Yield:" data-pt="Yield:">Yield:</strong> 6-8% target<br><strong data-en="Structure:" data-pt="Estrutura:">Structure:</strong> Preferred equity (convertible)<br><strong data-en="Subordination:" data-pt="Subordinação:">Subordination:</strong> Fully subordinated<br><strong data-en="Exit:" data-pt="Saída:">Exit:</strong> Refi, sale, or IPO</div>
+      </div>
+    </div>
+  </div>
+  <div class="conclusion">
+    <div class="conclusion-title" data-en="Total Capital" data-pt="Capital Total">Total Capital</div>
+    <p data-en="€138,000,000 deployed across eight portfolio companies (€65M debt + €73M equity), with sustainable debt service and investment-grade characteristics." data-pt="€138.000.000 deployados em oito empresas do portfólio (€65M dívida + €73M equity), com serviço de dívida sustentável e características investment grade.">€138,000,000 deployed across eight portfolio companies (€65M debt + €73M equity), with sustainable debt service and investment-grade characteristics.</p>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 03" data-pt="SEÇÃO 03">SECTION 03</div>
+      <h2 class="slide-title" data-en="Tranche A – Senior Secured Green Bond" data-pt="Tranche A – Green Bond Sênior Garantido">Tranche A – Senior Secured Green Bond</h2>
+      <p class="slide-subtitle" data-en="Bond terms and conditions" data-pt="Termos e condições do bond">Bond terms and conditions</p>
+    </div>
+    <div class="slide-page">03 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Term" data-pt="Termo">Term</th><th data-en="Detail" data-pt="Detalhe">Detail</th></tr></thead>
+      <tbody>
+        <tr><td data-en="Issuer / SPV" data-pt="Emissor / SPV">Issuer / SPV</td><td>CTF I – Special Loan SPV Compartment</td></tr>
+        <tr><td data-en="Instrument" data-pt="Instrumento">Instrument</td><td data-en="Senior secured green bond" data-pt="Green bond sênior garantido">Senior secured green bond</td></tr>
+        <tr><td data-en="Principal amount" data-pt="Valor principal">Principal amount</td><td class="num">€65,000,000</td></tr>
+        <tr><td data-en="Coupon" data-pt="Cupom">Coupon</td><td class="num">4.50% fixed per annum</td></tr>
+        <tr><td data-en="Tenor" data-pt="Prazo">Tenor</td><td data-en="12 years" data-pt="12 anos">12 years</td></tr>
+        <tr><td data-en="Grace period (principal)" data-pt="Carência (principal)">Grace period (principal)</td><td data-en="Years 1–3 (interest only)" data-pt="Anos 1–3 (somente juros)">Years 1–3 (interest only)</td></tr>
+        <tr><td data-en="Amortisation" data-pt="Amortização">Amortisation</td><td data-en="Linear: Years 4–12 (€7,222,222/year)" data-pt="Linear: Anos 4–12 (€7.222.222/ano)">Linear: Years 4–12 (€7,222,222/year)</td></tr>
+        <tr><td data-en="Total interest paid (12 yrs)" data-pt="Total de juros pagos (12 anos)">Total interest paid (12 yrs)</td><td class="num">€20,962,500</td></tr>
+        <tr><td data-en="Total debt service (12 yrs)" data-pt="Serviço total da dívida (12 anos)">Total debt service (12 yrs)</td><td class="num">€85,962,500</td></tr>
+        <tr><td data-en="Security" data-pt="Garantia">Security</td><td data-en="Bank Guarantee + CPR Verde collateral" data-pt="Garantia Bancária + Colateral CPR Verde">Bank Guarantee + CPR Verde collateral</td></tr>
+        <tr><td data-en="Debt Service Reserve Account" data-pt="Conta Reserva de Serviço de Dívida">Debt Service Reserve Account</td><td class="num" data-en="€5,000,000 (funded at closing)" data-pt="€5.000.000 (financiado no closing)">€5,000,000 (funded at closing)</td></tr>
+        <tr><td data-en="Issuance platform" data-pt="Plataforma de emissão">Issuance platform</td><td>fDesk (NowCM Luxembourg S.A.)</td></tr>
+        <tr><td data-en="Listing" data-pt="Listagem">Listing</td><td data-en="Vienna Stock Exchange (Wiener Börse)" data-pt="Bolsa de Viena (Wiener Börse)">Vienna Stock Exchange (Wiener Börse)</td></tr>
+        <tr><td data-en="Expected rating" data-pt="Rating esperado">Expected rating</td><td data-en="Investment Grade (A- / A)" data-pt="Investment Grade (A- / A)">Investment Grade (A- / A)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 04" data-pt="SEÇÃO 04">SECTION 04</div>
+      <h2 class="slide-title" data-en="Tranche B – Equity / Mezzanine" data-pt="Tranche B – Equity / Mezzanine">Tranche B – Equity / Mezzanine</h2>
+      <p class="slide-subtitle" data-en="Patient capital with performance-aligned returns" data-pt="Capital paciente com retornos alinhados à performance">Patient capital with performance-aligned returns</p>
+    </div>
+    <div class="slide-page">04 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Term" data-pt="Termo">Term</th><th data-en="Detail" data-pt="Detalhe">Detail</th></tr></thead>
+      <tbody>
+        <tr><td data-en="Capital required" data-pt="Capital necessário">Capital required</td><td class="num">€73,000,000</td></tr>
+        <tr><td data-en="Structure" data-pt="Estrutura">Structure</td><td data-en="Preferred equity (convertible)" data-pt="Equity preferencial (conversível)">Preferred equity (convertible)</td></tr>
+        <tr><td data-en="Target yield" data-pt="Yield alvo">Target yield</td><td class="num">6.0% – 8.0% per annum</td></tr>
+        <tr><td data-en="Subordination" data-pt="Subordinação">Subordination</td><td data-en="Fully subordinated to Tranche A" data-pt="Totalmente subordinada à Tranche A">Fully subordinated to Tranche A</td></tr>
+        <tr><td data-en="Conversion" data-pt="Conversão">Conversion</td><td data-en="At LP discretion; upon exit or Year 10" data-pt="A critério dos LPs; no exit ou Ano 10">At LP discretion; upon exit or Year 10</td></tr>
+        <tr><td data-en="Dividend profile" data-pt="Perfil de dividendos">Dividend profile</td><td data-en="Cumulative; deferred if DSCR < 1.15x" data-pt="Cumulativo; diferido se DSCR < 1,15x">Cumulative; deferred if DSCR < 1.15x</td></tr>
+        <tr><td data-en="Exit mechanism" data-pt="Mecanismo de saída">Exit mechanism</td><td data-en="Refinancing, asset sale, or IPO of portfolio companies" data-pt="Refinanciamento, venda de ativos ou IPO das empresas">Refinancing, asset sale, or IPO of portfolio companies</td></tr>
+        <tr><td data-en="Source" data-pt="Fonte">Source</td><td data-en="LP commitments (CTF I), BGL co-investment, or mezzanine facility" data-pt="Compromissos LP (CTF I), co-investimento BGL, ou facility mezzanine">LP commitments (CTF I), BGL co-investment, or mezzanine facility</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rationale">
+    <div class="rationale-title" data-en="Key Advantage" data-pt="Vantagem-Chave">Key Advantage</div>
+    <ul>
+      <li data-en="No fixed maturity — eliminates refinancing risk" data-pt="Sem vencimento fixo — elimina risco de refinanciamento">No fixed maturity — eliminates refinancing risk</li>
+      <li data-en="Yield aligned with portfolio performance" data-pt="Yield alinhado à performance do portfólio">Yield aligned with portfolio performance</li>
+      <li data-en="Converts to upside if portfolio companies exit at premium" data-pt="Converte-se em upside se as empresas do portfólio forem vendidas com prêmio">Converts to upside if portfolio companies exit at premium</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 05" data-pt="SEÇÃO 05">SECTION 05</div>
+      <h2 class="slide-title" data-en="Collateral Mechanics – CPR Verde" data-pt="Mecânica do Colateral – CPR Verde">Collateral Mechanics – CPR Verde</h2>
+      <p class="slide-subtitle" data-en="2.31x coverage with substantial stress-test buffer" data-pt="Cobertura de 2,31x com buffer substancial no stress test">2.31x coverage with substantial stress-test buffer</p>
+    </div>
+    <div class="slide-page">05 / 13</div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label" data-en="CPR Verde Units" data-pt="Unidades CPR Verde">CPR Verde Units</div><div class="kpi-value">7.5M</div><div class="kpi-desc" data-en="Credits deposited" data-pt="Créditos depositados">Credits deposited</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Reference Price" data-pt="Preço de Referência">Reference Price</div><div class="kpi-value"><span class="cur">€</span>20<span class="cur">/unit</span></div><div class="kpi-desc" data-en="Per credit valuation" data-pt="Valoração por crédito">Per credit valuation</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Collateral Value" data-pt="Valor do Colateral">Collateral Value</div><div class="kpi-value"><span class="cur">€</span>150M</div><div class="kpi-desc" data-en="Gross collateral value" data-pt="Valor bruto do colateral">Gross collateral value</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Coverage Ratio" data-pt="Índice de Cobertura">Coverage Ratio</div><div class="kpi-value">2.31<span class="cur">x</span></div><div class="kpi-desc" data-en="vs. €65M bond principal" data-pt="vs. principal do bond de €65M">vs. €65M bond principal</div></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Scenario" data-pt="Cenário">Scenario</th><th class="num" data-en="CPR Verde Value" data-pt="Valor CPR Verde">CPR Verde Value</th><th class="num" data-en="LTV" data-pt="LTV">LTV</th><th class="num" data-en="Coverage" data-pt="Cobertura">Coverage</th><th data-en="Status" data-pt="Status">Status</th></tr></thead>
+      <tbody>
+        <tr><td data-en="Base case (€20/credit)" data-pt="Cenário base (€20/crédito)">Base case (€20/credit)</td><td class="num">€150.0M</td><td class="num">43.3%</td><td class="num">2.31x</td><td class="status-ok">✓ Comfortable</td></tr>
+        <tr><td data-en="Haircut 30% (V&R conservative)" data-pt="Haircut 30% (V&R conservador)">Haircut 30% (V&R conservative)</td><td class="num">€105.0M</td><td class="num">61.9%</td><td class="num">1.62x</td><td class="status-ok">✓ Acceptable</td></tr>
+        <tr><td data-en="Haircut 50% (extreme stress)" data-pt="Haircut 50% (stress extremo)">Haircut 50% (extreme stress)</td><td class="num">€75.0M</td><td class="num">86.7%</td><td class="num">1.15x</td><td class="status-warn">⚠ Tight</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <div class="conclusion-title" data-en="Conclusion" data-pt="Conclusão">Conclusion</div>
+    <p data-en="Even under a 50% haircut, the CPR Verde collateral fully covers the €65M bond. The 43% LTV provides substantial buffer for bank guarantee issuance." data-pt="Mesmo com haircut de 50%, o colateral CPR Verde cobre integralmente o bond de €65M. O LTV de 43% fornece buffer substancial para emissão da garantia bancária.">Even under a 50% haircut, the CPR Verde collateral fully covers the €65M bond. The 43% LTV provides substantial buffer for bank guarantee issuance.</p>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 06" data-pt="SEÇÃO 06">SECTION 06</div>
+      <h2 class="slide-title" data-en="Use of Proceeds – Prioritized Portfolio" data-pt="Uso dos Recursos – Portfólio Priorizado">Use of Proceeds – Prioritized Portfolio</h2>
+      <p class="slide-subtitle" data-en="Capital allocation prioritized by contract firmness and cash flow visibility" data-pt="Alocação de capital priorizada por firmeza de contratos e visibilidade de caixa">Capital allocation prioritized by contract firmness and cash flow visibility</p>
+    </div>
+    <div class="slide-page">06 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Priority" data-pt="Prioridade">Priority</th><th data-en="Company" data-pt="Empresa">Company</th><th data-en="Sector / Geography" data-pt="Setor / Geografia">Sector / Geography</th><th class="num">€m</th><th data-en="Firm Contracts?" data-pt="Contratos Firmes?">Firm Contracts?</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pbadge p1">P1</span></td><td>Dargavel</td><td data-en="Waste-to-Energy + CCUS – UK" data-pt="Waste-to-Energy + CCUS – Reino Unido">Waste-to-Energy + CCUS – UK</td><td class="num">40.0</td><td data-en="PPA + CO₂ + feedstock" data-pt="PPA + CO₂ + feedstock">PPA + CO₂ + feedstock</td></tr>
+        <tr><td><span class="pbadge p1">P1</span></td><td>Wastefront</td><td data-en="Tyre pyrolysis / recycling – UK" data-pt="Pirólise / reciclagem de pneus – Reino Unido">Tyre pyrolysis / recycling – UK</td><td class="num">20.0</td><td data-en="Feedstock + offtake" data-pt="Feedstock + offtake">Feedstock + offtake</td></tr>
+        <tr><td><span class="pbadge p1">P1</span></td><td>Ceraphi</td><td data-en="Geothermal district heating – UK" data-pt="Aquecimento geotérmico distrital – Reino Unido">Geothermal district heating – UK</td><td class="num">20.0</td><td data-en="Pipeline projects" data-pt="Pipeline de projetos">Pipeline projects</td></tr>
+        <tr><td><span class="pbadge p2">P2</span></td><td>3CHO</td><td data-en="Paulownia, moringa & coffee – PT & Angola" data-pt="Paulownia, moringa e café – PT e Angola">Paulownia, moringa & coffee – PT & Angola</td><td class="num">15.0</td><td data-en="Partial" data-pt="Parcial">Partial</td></tr>
+        <tr><td><span class="pbadge p2">P2</span></td><td>Naturevest</td><td data-en="Paulownia agroforestry – Croatia" data-pt="Agrofloresta de paulownia – Croácia">Paulownia agroforestry – Croatia</td><td class="num">10.0</td><td data-en="Partial" data-pt="Parcial">Partial</td></tr>
+        <tr><td><span class="pbadge p2">P2</span></td><td>PNZ</td><td data-en="Efficient Housing Solutions" data-pt="Soluções de Habitação Eficiente">Efficient Housing Solutions</td><td class="num">10.0</td><td data-en="To verify" data-pt="A verificar">To verify</td></tr>
+        <tr class="total"><td colspan="3" data-en="Subtotal (P1+P2)" data-pt="Subtotal (P1+P2)">Subtotal (P1+P2)</td><td class="num">115.0</td><td></td></tr>
+        <tr><td colspan="3" data-en="Contingency reserve" data-pt="Reserva de contingência">Contingency reserve</td><td class="num">8.0</td><td></td></tr>
+        <tr><td colspan="3" data-en="DSRA funding" data-pt="Financiamento DSRA">DSRA funding</td><td class="num">5.0</td><td></td></tr>
+        <tr><td colspan="3" data-en="Transaction costs" data-pt="Custos da transação">Transaction costs</td><td class="num">10.0</td><td></td></tr>
+        <tr class="total"><td colspan="3" data-en="TOTAL" data-pt="TOTAL">TOTAL</td><td class="num">€138.0M</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 07" data-pt="SEÇÃO 07">SECTION 07</div>
+      <h2 class="slide-title" data-en="Debt Service Schedule" data-pt="Cronograma de Serviço da Dívida">Debt Service Schedule</h2>
+      <p class="slide-subtitle" data-en="Tranche A – 12-year amortisation profile" data-pt="Tranche A – Perfil de amortização em 12 anos">Tranche A – 12-year amortisation profile</p>
+    </div>
+    <div class="slide-page">07 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Year" data-pt="Ano">Year</th><th class="num" data-en="Coupon %" data-pt="Cupom %">Coupon %</th><th class="num" data-en="Coupon (€M)" data-pt="Cupom (€M)">Coupon (€M)</th><th class="num" data-en="Principal (€M)" data-pt="Principal (€M)">Principal (€M)</th><th class="num" data-en="Total Service (€M)" data-pt="Serviço Total (€M)">Total Service (€M)</th><th class="num" data-en="Outstanding (€M)" data-pt="Saldo (€M)">Outstanding (€M)</th></tr></thead>
+      <tbody>
+        <tr><td>Y1</td><td class="num">4.50%</td><td class="num">2.93</td><td class="num">—</td><td class="num">2.93</td><td class="num">65.00</td></tr>
+        <tr><td>Y2</td><td class="num">4.50%</td><td class="num">2.93</td><td class="num">—</td><td class="num">2.93</td><td class="num">65.00</td></tr>
+        <tr><td>Y3</td><td class="num">4.50%</td><td class="num">2.93</td><td class="num">—</td><td class="num">2.93</td><td class="num">65.00</td></tr>
+        <tr><td>Y4</td><td class="num">4.50%</td><td class="num">2.93</td><td class="num">7.22</td><td class="num">10.15</td><td class="num">57.78</td></tr>
+        <tr><td>Y5</td><td class="num">4.50%</td><td class="num">2.60</td><td class="num">7.22</td><td class="num">9.82</td><td class="num">50.56</td></tr>
+        <tr><td>Y6</td><td class="num">4.50%</td><td class="num">2.28</td><td class="num">7.22</td><td class="num">9.50</td><td class="num">43.33</td></tr>
+        <tr><td>Y7</td><td class="num">4.50%</td><td class="num">1.95</td><td class="num">7.22</td><td class="num">9.17</td><td class="num">36.11</td></tr>
+        <tr><td>Y8</td><td class="num">4.50%</td><td class="num">1.63</td><td class="num">7.22</td><td class="num">8.85</td><td class="num">28.89</td></tr>
+        <tr><td>Y9</td><td class="num">4.50%</td><td class="num">1.30</td><td class="num">7.22</td><td class="num">8.52</td><td class="num">21.67</td></tr>
+        <tr><td>Y10</td><td class="num">4.50%</td><td class="num">0.98</td><td class="num">7.22</td><td class="num">8.20</td><td class="num">14.44</td></tr>
+        <tr><td>Y11</td><td class="num">4.50%</td><td class="num">0.65</td><td class="num">7.22</td><td class="num">7.87</td><td class="num">7.22</td></tr>
+        <tr><td>Y12</td><td class="num">4.50%</td><td class="num">0.33</td><td class="num">7.22</td><td class="num">7.55</td><td class="num">0.00</td></tr>
+        <tr class="total"><td data-en="TOTAL" data-pt="TOTAL">TOTAL</td><td class="num">—</td><td class="num">20.96</td><td class="num">65.00</td><td class="num">85.96</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi-card"><div class="kpi-label" data-en="Total Coupon" data-pt="Total de Cupons">Total Coupon</div><div class="kpi-value"><span class="cur">€</span>20.96M</div><div class="kpi-desc" data-en="Over 12 years" data-pt="Ao longo de 12 anos">Over 12 years</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Total Principal" data-pt="Total de Principal">Total Principal</div><div class="kpi-value"><span class="cur">€</span>65.00M</div><div class="kpi-desc" data-en="Fully amortised" data-pt="Totalmente amortizado">Fully amortised</div></div>
+    <div class="kpi-card"><div class="kpi-label" data-en="Total Debt Service" data-pt="Serviço Total da Dívida">Total Debt Service</div><div class="kpi-value"><span class="cur">€</span>85.96M</div><div class="kpi-desc" data-en="Effective cost: 4.50%" data-pt="Custo efetivo: 4,50%">Effective cost: 4.50%</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s8">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 08" data-pt="SEÇÃO 08">SECTION 08</div>
+      <h2 class="slide-title" data-en="DSRA Mechanics" data-pt="Mecânica do DSRA">DSRA Mechanics</h2>
+      <p class="slide-subtitle" data-en="Debt Service Reserve Account – €5M funded at closing" data-pt="Conta Reserva de Serviço de Dívida – €5M financiados no closing">Debt Service Reserve Account – €5M funded at closing</p>
+    </div>
+    <div class="slide-page">08 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Year" data-pt="Ano">Year</th><th class="num" data-en="EBITDA (€M)" data-pt="EBITDA (€M)">EBITDA (€M)</th><th class="num" data-en="Debt Service (€M)" data-pt="Serviço Dívida (€M)">Debt Service (€M)</th><th class="num" data-en="Surplus/(Deficit)" data-pt="Superávit/(Déficit)">Surplus/(Deficit)</th><th class="num" data-en="DSRA Balance (€M)" data-pt="Saldo DSRA (€M)">DSRA Balance (€M)</th></tr></thead>
+      <tbody>
+        <tr><td>Y1</td><td class="num">0.0</td><td class="num">2.93</td><td class="num status-bad">(2.93)</td><td class="num">5.00 → 2.07</td></tr>
+        <tr><td>Y2</td><td class="num">3.5</td><td class="num">2.93</td><td class="num status-ok">+0.57</td><td class="num">2.07 → 2.64</td></tr>
+        <tr><td>Y3</td><td class="num">7.0</td><td class="num">2.93</td><td class="num status-ok">+4.07</td><td class="num">2.64 → 6.71</td></tr>
+        <tr><td>Y4</td><td class="num">9.9</td><td class="num">10.15</td><td class="num status-bad">(0.25)</td><td class="num">6.71 → 6.46</td></tr>
+        <tr><td>Y5</td><td class="num">11.7</td><td class="num">9.82</td><td class="num status-ok">+1.88</td><td class="num">6.46 → 8.34</td></tr>
+        <tr><td>Y6</td><td class="num">11.7</td><td class="num">9.50</td><td class="num status-ok">+2.20</td><td class="num">8.34 → 10.54</td></tr>
+        <tr><td>Y7+</td><td class="num">11.7</td><td class="num">≤9.17</td><td class="num status-ok">+2.53+</td><td class="num" data-en="Fully replenished" data-pt="Totalmente recomposto">Fully replenished</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rationale">
+    <div class="rationale-title" data-en="DSRA Rules" data-pt="Regras do DSRA">DSRA Rules</div>
+    <ul>
+      <li data-en="Minimum balance: €5.0M (trigger if breached → cash sweep from portfolio)" data-pt="Saldo mínimo: €5,0M (gatilho se violado → cash sweep do portfólio)">Minimum balance: €5.0M (trigger if breached → cash sweep from portfolio)</li>
+      <li data-en="Maximum balance: €10.0M (excess released to equity)" data-pt="Saldo máximo: €10,0M (excedente liberado para equity)">Maximum balance: €10.0M (excess released to equity)</li>
+      <li data-en="Replenishment: within 30 days of any drawdown" data-pt="Recomposição: em até 30 dias após qualquer saque">Replenishment: within 30 days of any drawdown</li>
+      <li data-en="Bank guarantee provider has first claim on DSRA" data-pt="Provedor da garantia bancária tem primeira reivindicação sobre o DSRA">Bank guarantee provider has first claim on DSRA</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s9">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 09" data-pt="SEÇÃO 09">SECTION 09</div>
+      <h2 class="slide-title" data-en="DSCR Analysis" data-pt="Análise de DSCR">DSCR Analysis</h2>
+      <p class="slide-subtitle" data-en="Debt Service Coverage Ratio – covenant compliance" data-pt="Índice de Cobertura do Serviço da Dívida – compliance do covenant">Debt Service Coverage Ratio – covenant compliance</p>
+    </div>
+    <div class="slide-page">09 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Year" data-pt="Ano">Year</th><th class="num" data-en="EBITDA (€M)" data-pt="EBITDA (€M)">EBITDA (€M)</th><th class="num" data-en="Debt Service (€M)" data-pt="Serviço Dívida (€M)">Debt Service (€M)</th><th class="num" data-en="DSCR" data-pt="DSCR">DSCR</th><th data-en="Status" data-pt="Status">Status</th></tr></thead>
+      <tbody>
+        <tr><td>Y1</td><td class="num">0.0</td><td class="num">2.93</td><td class="num">—</td><td class="status-warn" data-en="DSRA funded" data-pt="DSRA financiado">DSRA funded</td></tr>
+        <tr><td>Y2</td><td class="num">3.5</td><td class="num">2.93</td><td class="num">1.20x</td><td class="status-ok">✓ Covenant met</td></tr>
+        <tr><td>Y3</td><td class="num">7.0</td><td class="num">2.93</td><td class="num">2.39x</td><td class="status-ok">✓ Strong</td></tr>
+        <tr><td>Y4</td><td class="num">9.9</td><td class="num">10.15</td><td class="num">0.98x</td><td class="status-warn">⚠ DSRA draw (€0.25M)</td></tr>
+        <tr><td>Y5</td><td class="num">11.7</td><td class="num">9.82</td><td class="num">1.19x</td><td class="status-ok">✓ Covenant met</td></tr>
+        <tr><td>Y6</td><td class="num">11.7</td><td class="num">9.50</td><td class="num">1.23x</td><td class="status-ok">✓ Improving</td></tr>
+        <tr><td>Y7</td><td class="num">11.7</td><td class="num">9.17</td><td class="num">1.28x</td><td class="status-ok">✓ Improving</td></tr>
+        <tr><td>Y8</td><td class="num">11.7</td><td class="num">8.85</td><td class="num">1.32x</td><td class="status-ok">✓ Improving</td></tr>
+        <tr><td>Y9</td><td class="num">11.7</td><td class="num">8.52</td><td class="num">1.37x</td><td class="status-ok">✓ Improving</td></tr>
+        <tr><td>Y10</td><td class="num">11.7</td><td class="num">8.20</td><td class="num">1.43x</td><td class="status-ok">✓ Strong</td></tr>
+        <tr><td>Y11</td><td class="num">11.7</td><td class="num">7.87</td><td class="num">1.49x</td><td class="status-ok">✓ Strong</td></tr>
+        <tr><td>Y12</td><td class="num">11.7</td><td class="num">7.55</td><td class="num">1.55x</td><td class="status-ok">✓ Strong</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <div class="conclusion-title" data-en="Covenant" data-pt="Covenant">Covenant</div>
+    <p data-en="Minimum DSCR of 1.15x (tested annually from Y2). Covenant met in all years from Y2 onwards (excluding Y1 grace period and Y4 DSRA draw)." data-pt="DSCR mínimo de 1,15x (testado anualmente a partir de Y2). Covenant atendido em todos os anos a partir de Y2 (excluindo período de carência Y1 e saque DSRA em Y4).">Minimum DSCR of 1.15x (tested annually from Y2). Covenant met in all years from Y2 onwards (excluding Y1 grace period and Y4 DSRA draw).</p>
+  </div>
+</section>
+
+<section class="slide" id="s10">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 10" data-pt="SEÇÃO 10">SECTION 10</div>
+      <h2 class="slide-title" data-en="Key Risks & Mitigants" data-pt="Principais Riscos e Mitigantes">Key Risks & Mitigants</h2>
+      <p class="slide-subtitle" data-en="Identified risks and corresponding mitigation strategies" data-pt="Riscos identificados e estratégias de mitigação correspondentes">Identified risks and corresponding mitigation strategies</p>
+    </div>
+    <div class="slide-page">10 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:260px" data-en="Risk" data-pt="Risco">Risk</th><th data-en="Description" data-pt="Descrição">Description</th><th data-en="Mitigant" data-pt="Mitigante">Mitigant</th></tr></thead>
+      <tbody>
+        <tr><td><strong data-en="CPR Verde valuation" data-pt="Valoração CPR Verde">CPR Verde valuation</strong><br><small style="color:#64748b" data-en="(€20/credit unverified)" data-pt="(€20/crédito não verificado)">(€20/credit unverified)</small></td><td data-en="Reference price not independently validated" data-pt="Preço de referência não validado independentemente">Reference price not independently validated</td><td data-en="Independent V&R valuation; 43% LTV provides 2.31x coverage; stress-tested to 50% haircut" data-pt="Valoração V&R independente; LTV 43% fornece cobertura de 2,31x; stress testado com haircut de 50%">Independent V&R valuation; 43% LTV provides 2.31x coverage; stress-tested to 50% haircut</td></tr>
+        <tr><td><strong data-en="Portfolio ramp-up" data-pt="Ramp-up do portfólio">Portfolio ramp-up</strong><br><small style="color:#64748b" data-en="(below-projected EBITDA)" data-pt="(EBITDA abaixo do projetado)">(below-projected EBITDA)</small></td><td data-en="Early-stage companies may delay cash flow generation" data-pt="Empresas em estágio inicial podem atrasar geração de caixa">Early-stage companies may delay cash flow generation</td><td data-en="€5M DSRA covers Y1 deficit; 3-year grace period allows construction and commissioning" data-pt="DSRA de €5M cobre déficit de Y1; período de carência de 3 anos permite construção e comissionamento">€5M DSRA covers Y1 deficit; 3-year grace period allows construction and commissioning</td></tr>
+        <tr><td><strong data-en="Bank guarantee issuance" data-pt="Emissão de garantia bancária">Bank guarantee issuance</strong></td><td data-en="Bank/insurer may impose stricter terms" data-pt="Banco/segurador pode impor termos mais rigorosos">Bank/insurer may impose stricter terms</td><td data-en="LTV 43% is investment-grade friendly; bank/insurer to conduct own DD on CPR Verde" data-pt="LTV 43% é investment-grade friendly; banco/segurador fará própria DD do CPR Verde">LTV 43% is investment-grade friendly; bank/insurer to conduct own DD on CPR Verde</td></tr>
+        <tr><td><strong data-en="Back-loaded amortisation" data-pt="Amortização concentrada">Back-loaded amortisation</strong></td><td data-en="70% of principal due in final years" data-pt="70% do principal devido nos anos finais">70% of principal due in final years</td><td data-en="Linear amortisation (Y4-Y12) smooths debt service; DSCR improves over time" data-pt="Amortização linear (Y4-Y12) suaviza serviço da dívida; DSCR melhora ao longo do tempo">Linear amortisation (Y4-Y12) smooths debt service; DSCR improves over time</td></tr>
+        <tr><td><strong data-en="Portfolio concentration" data-pt="Concentração do portfólio">Portfolio concentration</strong><br><small style="color:#64748b" data-en="(5 early-stage companies)" data-pt="(5 empresas em estágio inicial)">(5 early-stage companies)</small></td><td data-en="Multiple geographies and sectors" data-pt="Múltiplas geografias e setores">Multiple geographies and sectors</td><td data-en="P1 companies have firm contracts; P2 deferred until milestones met; diversification over time" data-pt="Empresas P1 têm contratos firmes; P2 diferido até cumprimento de marcos; diversificação ao longo do tempo">P1 companies have firm contracts; P2 deferred until milestones met; diversification over time</td></tr>
+        <tr><td><strong data-en="Regulatory / SFDR" data-pt="Regulatório / SFDR">Regulatory / SFDR</strong></td><td data-en="New compartment changes CTF I's risk & disclosure profile" data-pt="Novo compartimento altera perfil de risco e disclosure do CTF I">New compartment changes CTF I's risk & disclosure profile</td><td data-en="Carne (AIFM), Creand (depositary), BSP (legal) sign-off; PPM / SFDR disclosures updated" data-pt="Aprovação de Carne (AIFM), Creand (depositário), BSP (jurídico); PPM / disclosures SFDR atualizados">Carne (AIFM), Creand (depositary), BSP (legal) sign-off; PPM / SFDR disclosures updated</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="s11">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 11" data-pt="SEÇÃO 11">SECTION 11</div>
+      <h2 class="slide-title" data-en="Recommended Next Steps" data-pt="Próximos Passos Recomendados">Recommended Next Steps</h2>
+      <p class="slide-subtitle" data-en="Execution roadmap to closing" data-pt="Roteiro de execução até o closing">Execution roadmap to closing</p>
+    </div>
+    <div class="slide-page">11 / 13</div>
+  </div>
+  <div class="steps-list">
+    <div class="step-item"><div class="step-num">1</div><div class="step-content"><h4 data-en="Independent CPR Verde Valuation" data-pt="Valoração Independente do CPR Verde">Independent CPR Verde Valuation</h4><p data-en="Commission V&R valuation and agree haircut methodology (target: confirm €20/credit or establish conservative reference price)" data-pt="Contratar valoração V&R e concordar com metodologia de haircut (alvo: confirmar €20/crédito ou estabelecer preço de referência conservador)">Commission V&R valuation and agree haircut methodology (target: confirm €20/credit or establish conservative reference price)</p></div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-content"><h4 data-en="CPR Verde Data Quality" data-pt="Qualidade dos Dados CPR Verde">CPR Verde Data Quality</h4><p data-en="Resolve outstanding data-quality items for credits proposed for this compartment" data-pt="Resolver itens pendentes de qualidade de dados para créditos propostos neste compartimento">Resolve outstanding data-quality items for credits proposed for this compartment</p></div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-content"><h4 data-en="Luxembourg Legal Opinion" data-pt="Parecer Jurídico de Luxemburgo">Luxembourg Legal Opinion</h4><p data-en="Obtain BSP opinion on pledge enforceability and compartment ring-fencing" data-pt="Obter parecer da BSP sobre exequibilidade do pledge e ring-fencing do compartimento">Obtain BSP opinion on pledge enforceability and compartment ring-fencing</p></div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-content"><h4 data-en="DSRA Funding" data-pt="Financiamento do DSRA">DSRA Funding</h4><p data-en="Size and fund €5M DSRA from transaction proceeds at closing" data-pt="Dimensionar e financiar DSRA de €5M com recursos da transação no closing">Size and fund €5M DSRA from transaction proceeds at closing</p></div></div>
+    <div class="step-item"><div class="step-num">5</div><div class="step-content"><h4 data-en="Bank Guarantee Pre-sounding" data-pt="Pré-sondagem de Garantia Bancária">Bank Guarantee Pre-sounding</h4><p data-en="Pre-sound 2-3 banks for guarantee issuance (Santander, BNP Paribas, Rabobank — green bond appetite confirmed)" data-pt="Pré-sondar 2-3 bancos para emissão de garantia (Santander, BNP Paribas, Rabobank — apetite green bond confirmado)">Pre-sound 2-3 banks for guarantee issuance (Santander, BNP Paribas, Rabobank — green bond appetite confirmed)</p></div></div>
+    <div class="step-item"><div class="step-num">6</div><div class="step-content"><h4 data-en="Portfolio Company Business Plans" data-pt="Business Plans das Empresas do Portfólio">Portfolio Company Business Plans</h4><p data-en="Obtain detailed business plans and financial models for P1 portfolio companies (Dargavel, Wastefront, Ceraphi)" data-pt="Obter business plans detalhados e modelos financeiros das empresas P1 (Dargavel, Wastefront, Ceraphi)">Obtain detailed business plans and financial models for P1 portfolio companies (Dargavel, Wastefront, Ceraphi)</p></div></div>
+    <div class="step-item"><div class="step-num">7</div><div class="step-content"><h4 data-en="Service Provider Sign-off" data-pt="Aprovação dos Prestadores de Serviço">Service Provider Sign-off</h4><p data-en="Secure Carne (AIFM), Creand (depositary) and Deloitte (auditor) sign-off; confirm fDesk / Vienna listing timetable" data-pt="Obter aprovação de Carne (AIFM), Creand (depositário) e Deloitte (auditor); confirmar cronograma de listagem fDesk / Viena">Secure Carne (AIFM), Creand (depositary) and Deloitte (auditor) sign-off; confirm fDesk / Vienna listing timetable</p></div></div>
+    <div class="step-item"><div class="step-num">8</div><div class="step-content"><h4 data-en="Tranche B Structuring" data-pt="Estruturação da Tranche B">Tranche B Structuring</h4><p data-en="Develop Tranche B terms with LPs / BGL (preferred equity structure)" data-pt="Desenvolver termos da Tranche B com LPs / BGL (estrutura de equity preferencial)">Develop Tranche B terms with LPs / BGL (preferred equity structure)</p></div></div>
+    <div class="step-item"><div class="step-num">9</div><div class="step-content"><h4 data-en="Bond Placement & Roadshow" data-pt="Colocação do Bond & Roadshow">Bond Placement & Roadshow</h4><p data-en="Engage bond placement agent for institutional roadshow (target: ESG mandates, pension funds, insurance companies)" data-pt="Contratar agente de colocação para roadshow institucional (alvo: mandatos ESG, fundos de pensão, seguradoras)">Engage bond placement agent for institutional roadshow (target: ESG mandates, pension funds, insurance companies)</p></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s12">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 12" data-pt="SEÇÃO 12">SECTION 12</div>
+      <h2 class="slide-title" data-en="Original vs. Restructured" data-pt="Original vs. Reestruturado">Original vs. Restructured</h2>
+      <p class="slide-subtitle" data-en="Side-by-side comparison of the two structures" data-pt="Comparação lado a lado das duas estruturas">Side-by-side comparison of the two structures</p>
+    </div>
+    <div class="slide-page">12 / 13</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-en="Metric" data-pt="Métrica">Metric</th><th class="num" data-en="Original" data-pt="Original">Original</th><th class="num" data-en="Restructured" data-pt="Reestruturado">Restructured</th><th data-en="Improvement" data-pt="Melhoria">Improvement</th></tr></thead>
+      <tbody>
+        <tr><td data-en="Bond principal" data-pt="Principal do bond">Bond principal</td><td class="num" style="color:#ef4444;opacity:0.8">€138M</td><td class="num" style="color:#10b981;font-weight:700">€65M</td><td data-en="Right-sized" data-pt="Dimensionado">Right-sized</td></tr>
+        <tr><td data-en="Coupon" data-pt="Cupom">Coupon</td><td class="num" style="color:#ef4444;opacity:0.8">10.0%</td><td class="num" style="color:#10b981;font-weight:700">4.50%</td><td data-en="IG-compatible" data-pt="Compatível com IG">IG-compatible</td></tr>
+        <tr><td data-en="Tenor" data-pt="Prazo">Tenor</td><td class="num" style="color:#ef4444;opacity:0.8">7 years</td><td class="num" style="color:#10b981;font-weight:700">12 years</td><td data-en="Matches ramp-up" data-pt="Adequa ao ramp-up">Matches ramp-up</td></tr>
+        <tr><td data-en="Grace period" data-pt="Carência">Grace period</td><td class="num" style="color:#ef4444;opacity:0.8">None</td><td class="num" style="color:#10b981;font-weight:700">3 years</td><td data-en="Construction buffer" data-pt="Buffer de construção">Construction buffer</td></tr>
+        <tr><td data-en="Amortisation" data-pt="Amortização">Amortisation</td><td class="num" style="color:#ef4444;opacity:0.8">Back-loaded</td><td class="num" style="color:#10b981;font-weight:700">Linear (Y4-Y12)</td><td data-en="Smooth profile" data-pt="Perfil suave">Smooth profile</td></tr>
+        <tr><td data-en="Total interest" data-pt="Total de juros">Total interest</td><td class="num" style="color:#ef4444;opacity:0.8">€84.2M</td><td class="num" style="color:#10b981;font-weight:700">€20.96M</td><td data-en="-75% cost" data-pt="-75% custo">-75% cost</td></tr>
+        <tr><td data-en="Total debt service" data-pt="Serviço total da dívida">Total debt service</td><td class="num" style="color:#ef4444;opacity:0.8">€222.2M</td><td class="num" style="color:#10b981;font-weight:700">€85.96M</td><td data-en="-61% service" data-pt="-61% serviço">-61% service</td></tr>
+        <tr><td data-en="DSCR (minimum)" data-pt="DSCR (mínimo)">DSCR (minimum)</td><td class="num" style="color:#ef4444;opacity:0.8">&lt; 1.0x</td><td class="num" style="color:#10b981;font-weight:700">1.19x (Y5+)</td><td data-en="Covenant met" data-pt="Covenant atendido">Covenant met</td></tr>
+        <tr><td data-en="LTV (CPR Verde)" data-pt="LTV (CPR Verde)">LTV (CPR Verde)</td><td class="num" style="color:#ef4444;opacity:0.8">100%</td><td class="num" style="color:#10b981;font-weight:700">43%</td><td data-en="IG-friendly" data-pt="IG-friendly">IG-friendly</td></tr>
+        <tr><td data-en="Bank guarantee" data-pt="Garantia bancária">Bank guarantee</td><td class="num" style="color:#ef4444;opacity:0.8" data-en="Not viable" data-pt="Inviável">Not viable</td><td class="num" style="color:#10b981;font-weight:700" data-en="Viable" data-pt="Viável">Viable</td><td data-en="De-risked" data-pt="Desriscado">De-risked</td></tr>
+        <tr><td data-en="Investor profile" data-pt="Perfil de investidor">Investor profile</td><td class="num" style="color:#ef4444;opacity:0.8" data-en="Speculative" data-pt="Especulativo">Speculative</td><td class="num" style="color:#10b981;font-weight:700" data-en="Institutional" data-pt="Institucional">Institutional</td><td data-en="Broader pool" data-pt="Pool mais amplo">Broader pool</td></tr>
+        <tr><td data-en="Marketability" data-pt="Comercialização">Marketability</td><td class="num" style="color:#ef4444;opacity:0.8" data-en="Low" data-pt="Baixa">Low</td><td class="num" style="color:#10b981;font-weight:700" data-en="High" data-pt="Alta">High</td><td data-en="Placement ready" data-pt="Pronto para colocação">Placement ready</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="conclusion">
+    <div class="conclusion-title" data-en="Conclusion" data-pt="Conclusão">Conclusion</div>
+    <p data-en="The restructured model delivers a sustainable, investment-grade green bond with realistic debt service coverage, viable bank guarantee, and attractive risk-return profile for institutional ESG investors." data-pt="O modelo reestruturado entrega um green bond sustentável, investment grade, com cobertura realista de serviço de dívida, garantia bancária viável e perfil risco-retorno atrativo para investidores ESG institucionais.">The restructured model delivers a sustainable, investment-grade green bond with realistic debt service coverage, viable bank guarantee, and attractive risk-return profile for institutional ESG investors.</p>
+  </div>
+</section>
+
+<section class="slide" id="s13">
+  <div class="slide-header">
+    <div>
+      <div class="slide-number" data-en="SECTION 13" data-pt="SEÇÃO 13">SECTION 13</div>
+      <h2 class="slide-title" data-en="Contact" data-pt="Contato">Contact</h2>
+    </div>
+    <div class="slide-page">13 / 13</div>
+  </div>
+  <div class="contact-card">
+    <div class="contact-name">Horacio Carvalho</div>
+    <div class="contact-role">CEO, Climate Change Ventures</div>
+    <ul class="contact-info">
+      <li>📧 <a href="mailto:hcarvalho@ccventures.io">hcarvalho@ccventures.io</a></li>
+      <li>🌐 <a href="https://www.ccventures.io" target="_blank">www.ccventures.io</a></li>
+      <li>📍 43, Essex Street, London WC2R 3JF, United Kingdom</li>
+      <li> +44 (0)7812351269</li>
+    </ul>
+  </div>
+  <div class="disclaimer">
+    <strong data-en="Disclaimer" data-pt="Aviso Legal">Disclaimer</strong><br><br>
+    <span data-en="This presentation has been prepared by Climate Change Ventures Limited for internal discussion purposes and is confidential. It does not constitute investment, accounting, tax or legal advice, nor an offer or solicitation to buy or sell any security. All financial projections, assumptions and sensitivities are illustrative and subject to material change following due diligence, independent valuation and definitive documentation. Nothing herein constitutes a commitment by CCV, Midori no Sekai Sàrl, CTF I, Carne Group, Creand or fDesk to proceed with the transaction described." data-pt="Esta apresentação foi preparada pela Climate Change Ventures Limited para fins de discussão interna e é confidencial. Não constitui aconselhamento de investimento, contábil, fiscal ou jurídico, nem oferta ou solicitação para compra ou venda de qualquer título. Todas as projeções financeiras, premissas e sensibilidades são ilustrativas e sujeitas a alteração material após due diligence, valoração independente e documentação definitiva. Nada aqui contido constitui compromisso da CCV, Midori no Sekai Sàrl, CTF I, Carne Group, Creand ou fDesk de prosseguir com a transação descrita.">This presentation has been prepared by Climate Change Ventures Limited for internal discussion purposes and is confidential. It does not constitute investment, accounting, tax or legal advice, nor an offer or solicitation to buy or sell any security. All financial projections, assumptions and sensitivities are illustrative and subject to material change following due diligence, independent valuation and definitive documentation. Nothing herein constitutes a commitment by CCV, Midori no Sekai Sàrl, CTF I, Carne Group, Creand or fDesk to proceed with the transaction described.</span>
+  </div>
+</section>
+
+</main>
+
+<script>
+let currentLang='en';
+function setLang(lang){
+  currentLang=lang;
+  document.getElementById('btnEN').classList.toggle('active',lang==='en');
+  document.getElementById('btnPT').classList.toggle('active',lang==='pt');
+  document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const t=el.getAttribute('data-'+lang);
+    if(t!==null)el.innerHTML=t;
+  });
+}
+const sections=document.querySelectorAll('.slide');
+const navLinks=document.querySelectorAll('.sidebar-nav a');
+function updateActiveNav(){
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-150)current=s.getAttribute('id')});
+  navLinks.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+current)l.classList.add('active')});
+}
+window.addEventListener('scroll',updateActiveNav);
+window.addEventListener('load',updateActiveNav);
+navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=1024)document.getElementById('sidebar').classList.remove('open')})});
+</script>
+</body>
+</html>
